@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="theme-color" content="#ABFFE1">
+  <title>Valorar kekos - BoomBang HTML 2026</title>
+
+  <style>
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      font-family: Arial, Helvetica, sans-serif;
+      background: #ABFFE1;
+      color: #111;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      min-height: 100vh;
+      padding: 16px;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 560px;
+      margin: 0 auto;
+      background: rgba(255,255,255,0.78);
+      border: 1px solid rgba(0,0,0,0.12);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: 0 10px 35px rgba(0,0,0,0.10);
+    }
+
+    h1 {
+      margin: 0 0 20px;
+      text-align: center;
+      font-size: 22px;
+    }
+
+    .mercado,
+    .juegos {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .mercado { margin-bottom: 18px; }
+
+    .campo {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    label {
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    input[type="number"] {
+      width: 100%;
+      min-height: 46px;
+      border: 1px solid #8bb9a8;
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 17px;
+      background: #fff;
+      color: #111;
+      outline: none;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    input[type="number"]:focus {
+      border-color: #16785b;
+      box-shadow: 0 0 0 3px rgba(22,120,91,0.14);
+    }
+
+    .edad-extras {
+      margin-top: 18px;
+      display: grid;
+      grid-template-columns: 100px 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+
+    .checks {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-top: 23px;
+    }
+
+    .check {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .check input {
+      width: 20px;
+      height: 20px;
+      accent-color: #16785b;
+    }
+
+    .resultados {
+      margin-top: 24px;
+      background: #fff9da;
+      border: 1px solid #e0c85b;
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .resultado {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      padding: 8px 0;
+    }
+
+    .resultado + .resultado {
+      border-top: 1px solid rgba(0,0,0,0.10);
+    }
+
+    .resultado strong {
+      font-size: 14px;
+    }
+
+    .valor {
+      font-size: 22px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .unidad {
+      font-size: 13px;
+      font-weight: 600;
+      color: #555;
+      margin-left: 4px;
+    }
+
+    button {
+      width: 100%;
+      margin-top: 18px;
+      min-height: 50px;
+      border: 0;
+      border-radius: 12px;
+      background: #16785b;
+      color: white;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    .nota {
+      text-align: center;
+      margin-top: 13px;
+      font-size: 12px;
+      color: #555;
+    }
+
+    @media (max-width: 520px) {
+      body { padding: 10px; }
+
+      .app {
+        padding: 16px;
+        border-radius: 14px;
+      }
+
+      h1 { font-size: 19px; }
+
+      .mercado,
+      .juegos {
+        grid-template-columns: 1fr;
+      }
+
+      .edad-extras {
+        grid-template-columns: 1fr;
+      }
+
+      .checks { padding-top: 0; }
+
+      .resultado {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 3px;
+      }
+
+      .valor { font-size: 25px; }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="app">
+    <h1>Valorar kekos - BoomBang HTML 2026</h1>
+
+    <section class="mercado">
+      <div class="campo">
+        <label for="minMercado">Mercado mínimo:</label>
+        <input id="minMercado" type="number" inputmode="numeric" pattern="[0-9]*" min="1" max="100" value="13">
+      </div>
+
+      <div class="campo">
+        <label for="maxMercado">Mercado máximo:</label>
+        <input id="maxMercado" type="number" inputmode="numeric" pattern="[0-9]*" min="1" max="100" value="15">
+      </div>
+    </section>
+
+    <section class="juegos">
+      <div class="campo">
+        <label for="ring">Ring:</label>
+        <input id="ring" type="number" inputmode="numeric" pattern="[0-9]*" min="0" value="0">
+      </div>
+
+      <div class="campo">
+        <label for="cocos">Cocos Locos:</label>
+        <input id="cocos" type="number" inputmode="numeric" pattern="[0-9]*" min="0" value="0">
+      </div>
+
+      <div class="campo">
+        <label for="sendero">Sendero Oculto:</label>
+        <input id="sendero" type="number" inputmode="numeric" pattern="[0-9]*" min="0" value="0">
+      </div>
+
+      <div class="campo">
+        <label for="colapso">Colapso:</label>
+        <input id="colapso" type="number" inputmode="numeric" pattern="[0-9]*" min="0" value="0">
+      </div>
+
+      <div class="campo">
+        <label for="papa">Papa Caliente:</label>
+        <input id="papa" type="number" inputmode="numeric" pattern="[0-9]*" min="0" value="0">
+      </div>
+
+      <div class="campo">
+        <label for="simon">Simón Dice:</label>
+        <input id="simon" type="number" inputmode="numeric" pattern="[0-9]*" min="0" value="0">
+      </div>
+
+      <div class="campo">
+        <label for="mano">Mano Oculta:</label>
+        <input id="mano" type="number" inputmode="numeric" pattern="[0-9]*" min="0" value="0">
+      </div>
+    </section>
+
+    <section class="edad-extras">
+      <div class="campo">
+        <label for="edad">Edad:</label>
+        <input id="edad" type="number" inputmode="numeric" pattern="[0-9]*" min="0" value="0">
+      </div>
+
+      <div class="checks">
+        <label class="check">
+          <input id="pielNegra" type="checkbox">
+          Piel negra
+        </label>
+
+        <label class="check">
+          <input id="buenNick" type="checkbox">
+          Buen nick
+        </label>
+
+        <label class="check">
+          <input id="buenosDatos" type="checkbox">
+          Buenos datos
+        </label>
+      </div>
+    </section>
+
+    <section class="resultados">
+      <div class="resultado">
+        <strong>VALOR MÍNIMO DEL KEKO:</strong>
+        <div>
+          <span id="resMin" class="valor">0</span>
+          <span class="unidad">lingos de oro</span>
+        </div>
+      </div>
+
+      <div class="resultado">
+        <strong>VALOR MÁXIMO DEL KEKO:</strong>
+        <div>
+          <span id="resMax" class="valor">0</span>
+          <span class="unidad">lingos de oro</span>
+        </div>
+      </div>
+    </section>
+
+    <button id="resetear" type="button">RESETEAR</button>
+    <div class="nota">Compatible con Safari, Chrome y navegadores móviles.</div>
+  </main>
+
+  <script>
+    (function () {
+      "use strict";
+
+      function el(id) {
+        return document.getElementById(id);
+      }
+
+      var minMercado = el("minMercado");
+      var maxMercado = el("maxMercado");
+      var ring = el("ring");
+      var cocos = el("cocos");
+      var sendero = el("sendero");
+      var colapso = el("colapso");
+      var papa = el("papa");
+      var simon = el("simon");
+      var mano = el("mano");
+      var edad = el("edad");
+
+      var pielNegra = el("pielNegra");
+      var buenNick = el("buenNick");
+      var buenosDatos = el("buenosDatos");
+
+      var resMin = el("resMin");
+      var resMax = el("resMax");
+      var btnReset = el("resetear");
+
+      function valorNumerico(control) {
+        var texto = control.value;
+
+        if (texto === "" || texto === null || typeof texto === "undefined") {
+          return 0;
+        }
+
+        texto = String(texto).replace(",", ".");
+        var n = parseFloat(texto);
+
+        if (isNaN(n) || !isFinite(n)) {
+          return 0;
+        }
+
+        return n;
+      }
+
+      function multRing(v) {
+        if (v <= 49) return 0;
+        if (v <= 1499) return 0.2;
+        if (v <= 4999) return 0.25;
+        if (v <= 7499) return 0.3;
+        if (v <= 9999) return 0.35;
+        return 0.4;
+      }
+
+      function multSendero(v) {
+        if (v <= 49) return 0;
+        if (v <= 1499) return 0.2;
+        if (v <= 1999) return 0.22;
+        if (v <= 14999) return 0.23;
+        return 0.25;
+      }
+
+      function multCocos(v) {
+        if (v <= 49) return 0;
+        if (v <= 649) return 0.12;
+        return 0.15;
+      }
+
+      function multColapso(v) {
+        if (v <= 24) return 0;
+        if (v <= 199) return 0.12;
+        if (v <= 399) return 0.15;
+        if (v <= 499) return 0.17;
+        return 0.2;
+      }
+
+      function multPapa(v) {
+        if (v <= 49) return 0;
+        if (v <= 99) return 0.12;
+        if (v <= 499) return 0.15;
+        if (v <= 999) return 0.17;
+        return 0.2;
+      }
+
+      function multSimon(v) {
+        if (v <= 49) return 0;
+        if (v <= 399) return 0.2;
+        if (v <= 1999) return 0.25;
+        return 0.3;
+      }
+
+      function multMano(v) {
+        if (v <= 49) return 0;
+        if (v <= 3999) return 0.12;
+        if (v <= 7999) return 0.15;
+        if (v <= 9999) return 0.20;
+        return 0.25;
+      }
+
+      function valorEdad(v) {
+        if (v === 0) return 0;
+        if (v >= 1 && v <= 6) return -10;
+        if (v >= 7 && v <= 10) return 0;
+        if (v === 11) return 10;
+        return 15;
+      }
+
+      function calcularParte(v, mercado, multiplicador) {
+        return Math.ceil((v * mercado / 100) * multiplicador);
+      }
+
+      function calcular() {
+        var minM = valorNumerico(minMercado);
+        var maxM = valorNumerico(maxMercado);
+
+        var minTotal = 0;
+        var maxTotal = 0;
+
+        var v, m;
+
+        v = valorNumerico(ring);
+        m = multRing(v);
+        minTotal += calcularParte(v, minM, m);
+        maxTotal += calcularParte(v, maxM, m);
+
+        v = valorNumerico(cocos);
+        m = multCocos(v);
+        minTotal += calcularParte(v, minM, m);
+        maxTotal += calcularParte(v, maxM, m);
+
+        v = valorNumerico(sendero);
+        m = multSendero(v);
+        minTotal += calcularParte(v, minM, m);
+        maxTotal += calcularParte(v, maxM, m);
+
+        v = valorNumerico(colapso);
+        m = multColapso(v);
+        minTotal += calcularParte(v, minM, m);
+        maxTotal += calcularParte(v, maxM, m);
+
+        v = valorNumerico(papa);
+        m = multPapa(v);
+        minTotal += calcularParte(v, minM, m);
+        maxTotal += calcularParte(v, maxM, m);
+
+        v = valorNumerico(simon);
+        m = multSimon(v);
+        minTotal += calcularParte(v, minM, m);
+        maxTotal += calcularParte(v, maxM, m);
+
+        v = valorNumerico(mano);
+        m = multMano(v);
+        minTotal += calcularParte(v, minM, m);
+        maxTotal += calcularParte(v, maxM, m);
+
+        var edadVal = valorEdad(valorNumerico(edad));
+        minTotal += edadVal;
+        maxTotal += edadVal;
+
+        if (pielNegra.checked) {
+          minTotal += 50;
+          maxTotal += 50;
+        }
+
+        if (buenNick.checked) {
+          minTotal += 10;
+          maxTotal += 10;
+        }
+
+        if (buenosDatos.checked) {
+          minTotal += 10;
+          maxTotal += 10;
+        }
+
+        resMin.textContent = String(minTotal);
+        resMax.textContent = String(maxTotal);
+      }
+
+      function resetear() {
+        minMercado.value = "13";
+        maxMercado.value = "15";
+
+        ring.value = "0";
+        cocos.value = "0";
+        sendero.value = "0";
+        colapso.value = "0";
+        papa.value = "0";
+        simon.value = "0";
+        mano.value = "0";
+        edad.value = "0";
+
+        pielNegra.checked = false;
+        buenNick.checked = false;
+        buenosDatos.checked = false;
+
+        calcular();
+      }
+
+      var inputs = [
+        minMercado, maxMercado,
+        ring, cocos, sendero, colapso,
+        papa, simon, mano, edad
+      ];
+
+      for (var i = 0; i < inputs.length; i++) {
+        inputs[i].addEventListener("input", calcular, false);
+        inputs[i].addEventListener("change", calcular, false);
+        inputs[i].addEventListener("keyup", calcular, false);
+        inputs[i].addEventListener("blur", calcular, false);
+      }
+
+      pielNegra.addEventListener("change", calcular, false);
+      buenNick.addEventListener("change", calcular, false);
+      buenosDatos.addEventListener("change", calcular, false);
+
+      pielNegra.addEventListener("click", calcular, false);
+      buenNick.addEventListener("click", calcular, false);
+      buenosDatos.addEventListener("click", calcular, false);
+
+      btnReset.addEventListener("click", resetear, false);
+
+      document.addEventListener("DOMContentLoaded", calcular, false);
+      window.addEventListener("load", calcular, false);
+
+      calcular();
+    })();
+  </script>
+</body>
+</html>
