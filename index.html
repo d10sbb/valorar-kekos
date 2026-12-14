@@ -6,7 +6,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="theme-color" content="#ABFFE1">
-  <title>Valorar kekos - BoomBang HTML 2026</title>
+  <title>Valorar kekos - BoomBang HTML 2027</title>
 
   <style>
     * { box-sizing: border-box; }
@@ -205,17 +205,17 @@
 
 <body>
   <main class="app">
-    <h1>Valorar kekos - BoomBang HTML 2026</h1>
+    <h1>Valorar kekos - BoomBang HTML 2027</h1>
 
     <section class="mercado">
       <div class="campo">
         <label for="minMercado">Mercado mínimo:</label>
-        <input id="minMercado" type="number" inputmode="numeric" pattern="[0-9]*" min="1" max="100" value="13">
+        <input id="minMercado" type="number" inputmode="numeric" pattern="[0-9]*" min="1" max="100" value="14">
       </div>
 
       <div class="campo">
         <label for="maxMercado">Mercado máximo:</label>
-        <input id="maxMercado" type="number" inputmode="numeric" pattern="[0-9]*" min="1" max="100" value="15">
+        <input id="maxMercado" type="number" inputmode="numeric" pattern="[0-9]*" min="1" max="100" value="17">
       </div>
     </section>
 
@@ -246,8 +246,8 @@
       </div>
 
       <div class="campo">
-        <label for="simon">Simón Dice:</label>
-        <input id="simon" type="number" inputmode="numeric" pattern="[0-9]*" min="0" value="0">
+        <label for="huevos">Robo de Huevos:</label>
+        <input id="huevos" type="number" inputmode="numeric" pattern="[0-9]*" min="0" value="0">
       </div>
 
       <div class="campo">
@@ -317,7 +317,7 @@
       var sendero = el("sendero");
       var colapso = el("colapso");
       var papa = el("papa");
-      var simon = el("simon");
+      var huevos = el("huevos");
       var mano = el("mano");
       var edad = el("edad");
 
@@ -385,7 +385,7 @@
         return 0.2;
       }
 
-      function multSimon(v) {
+      function multHuevos(v) {
         if (v <= 49) return 0;
         if (v <= 399) return 0.2;
         if (v <= 1999) return 0.25;
@@ -446,8 +446,8 @@
         minTotal += calcularParte(v, minM, m);
         maxTotal += calcularParte(v, maxM, m);
 
-        v = valorNumerico(simon);
-        m = multSimon(v);
+        v = valorNumerico(huevos);
+        m = multHuevos(v);
         minTotal += calcularParte(v, minM, m);
         maxTotal += calcularParte(v, maxM, m);
 
@@ -488,7 +488,7 @@
         sendero.value = "0";
         colapso.value = "0";
         papa.value = "0";
-        simon.value = "0";
+        huevos.value = "0";
         mano.value = "0";
         edad.value = "0";
 
@@ -502,7 +502,7 @@
       var inputs = [
         minMercado, maxMercado,
         ring, cocos, sendero, colapso,
-        papa, simon, mano, edad
+        papa, huevos, mano, edad
       ];
 
       for (var i = 0; i < inputs.length; i++) {
