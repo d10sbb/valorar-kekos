@@ -364,9 +364,11 @@
       }
 
       function multCocos(v) {
-        if (v <= 49) return 0;
-        if (v <= 649) return 0.12;
-        return 0.15;
+        if (v <= 33) return 0;
+        if (v <= 666) return 0.12;
+        if (v <= 1999) return 0.15;
+        if (v <= 3333) return 0.17;
+        return 0.20;
       }
 
       function multColapso(v) {
@@ -480,8 +482,8 @@
       }
 
       function resetear() {
-        minMercado.value = "13";
-        maxMercado.value = "15";
+        minMercado.value = "14";
+        maxMercado.value = "17";
 
         ring.value = "0";
         cocos.value = "0";
